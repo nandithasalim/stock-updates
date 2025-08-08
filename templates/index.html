@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Market Updates</title>
+</head>
+<body>
+    <h1>📈 Stock News & Tweets - {{ date }}</h1>
+
+    <h2>📰 CNN Stock-Related Headlines</h2>
+    {% if news %}
+        <ul>
+            {% for item in news %}
+                <li><a href="{{ item.url }}" target="_blank">{{ item.title() }}</a></li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No relevant news found.</p>
+    {% endif %}
+
+    <h2>🐦 Tweets from Elon Musk & Adani Group</h2>
+    {% if tweets %}
+        <ul>
+            {% for tweet in tweets %}
+                <li>
+                    <strong>@{{ tweet.user }}</strong> ({{ tweet.created_at }}):<br>
+                    {{ tweet.text }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No relevant tweets found.</p>
+    {% endif %}
+</body>
+</html>
